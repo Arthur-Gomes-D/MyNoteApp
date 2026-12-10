@@ -41,4 +41,13 @@ async function initNotesFolder() {
 }
 initNotesFolder()
 
+async function readNotesDir() {
+    try {
+        const files = await fs.readdir(notePath, {withFileTypes:true})
+        return files.filter((file) => file.isFile() && (path.extname(file.name) == '.txt'))
+    } catch (error) {
+        throw error
+    }
+}
+readNotesDir().then(file => {console.log(file)})
 app.whenReady().then(createWindow)
