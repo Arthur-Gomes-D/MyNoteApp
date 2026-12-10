@@ -1,19 +1,44 @@
 const {app, BrowserWindow, ipcMain} = require('electron')
 const path = require('path')
 const fs = require('fs/promises')
+const notePath = path.join(app.getPath('documents'), ".myNotes")
 
 function createWindow() {
     const mainWindow = new BrowserWindow({
-        width: 500,
-        height: 400,
+        width: 1000,
+        height: 700,
         webPreferences: {
             nodeIntegration: false,
             contextIsolation:true,
             preload: path.join(__dirname, 'preload.js')
         }
     });
-    mainWindow.title = "My note app"
     mainWindow.loadFile(path.join(__dirname, 'index.html'));
 };
+
+async function fileExists(path) {
+    try {
+        await fs.access(path)
+        return true
+    } catch (err) {
+        if (err.code === 'ENOENT') {
+            return false
+        } else {
+            throw err
+        }
+    }
+}
+
+async function initNotesFolder() {
+    try {
+        const pathNotesExists = await fileExists(notePath)
+        if (!pathNotesExists) {
+            await fs.mkdir(notePath)
+        }
+    } catch (error) {
+        console.log(error);
+    }
+}
+initNotesFolder()
 
 app.whenReady().then(createWindow)
