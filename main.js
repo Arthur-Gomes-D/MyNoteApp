@@ -49,5 +49,5 @@ async function readNotesDir() {
         throw error
     }
 }
-readNotesDir().then(file => {console.log(file)})
+
 app.whenReady().then(createWindow)
