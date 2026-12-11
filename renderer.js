@@ -9,6 +9,8 @@ const noteContentScreen = document.getElementById("noteContentScreen")
 const noteTextArea = document.getElementById("noteTextArea")
 const noteNameSpan = document.getElementById("noteNameSpan")
 
+let beingEddited = ""
+
 function changeScreen() {
     if (notesScreen.style.display == "block") {
         notesScreen.style.display = "none"
@@ -29,6 +31,7 @@ async function loadNotes() {
             let content = await window.notesAPI.openFile(note.name)
             document.title = `Editing ${note.name}`
             noteTextArea.value = content
+            beingEddited = note.name
             changeScreen()
         })
         notesArea.appendChild(liNote)
@@ -58,4 +61,7 @@ document.getElementById("returnbtn").addEventListener('click', () => {
     changeScreen()
     noteTextArea.value = ""
     document.title = "My notes"
+})
+document.getElementById("savebtn").addEventListener('click', () => {
+    window.notesAPI.saveNote(beingEddited, noteTextArea.value)
 })
