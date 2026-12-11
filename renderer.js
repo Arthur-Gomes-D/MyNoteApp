@@ -52,6 +52,7 @@ loadNotes()
 newNotebtn.addEventListener('click', () => {
     newFileNameForm.style.display = "inline"
     newNotebtn.style.display = "none"
+    filenameInput.focus()
 })
 cancelCreateFilebtn.addEventListener('click', () => {
     newFileNameForm.style.display = "none"
