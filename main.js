@@ -81,9 +81,16 @@ ipcMain.handle('notesAPI:createFile', async(event, fileName) => {
 })
 ipcMain.handle('notesAPI:openFile', async(event, noteName) => {
     try {
-        const content = fs.readFile(path.join(notePath, noteName), 'utf-8')
+        const content = await fs.readFile(path.join(notePath, noteName), 'utf-8')
         return content
     } catch (error) {
         throw error
+    }
+})
+ipcMain.on('notesAPI:saveNote', async(event, noteName, textContent) => {
+    try {
+        await fs.writeFile(path.join(notePath, noteName), textContent)
+    } catch (error) {
+        throw (error)
     }
 })
