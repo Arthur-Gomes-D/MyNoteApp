@@ -35,6 +35,7 @@ async function loadNotes() {
             noteTextArea.value = content
             beingEddited = note.name
             changeScreen()
+            noteTextArea.focus()
         })
         let deletebtn = document.createElement("button")
         deletebtn.textContent = "Delete"
