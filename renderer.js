@@ -64,4 +64,7 @@ document.getElementById("returnbtn").addEventListener('click', () => {
 })
 document.getElementById("savebtn").addEventListener('click', () => {
     window.notesAPI.saveNote(beingEddited, noteTextArea.value)
+    changeScreen()
+    noteTextArea.value = ""
+    document.title = "My notes"
 })
