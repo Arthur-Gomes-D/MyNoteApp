@@ -79,3 +79,11 @@ ipcMain.handle('notesAPI:createFile', async(event, fileName) => {
         throw error
     }
 })
+ipcMain.handle('notesAPI:openFile', async(event, noteName) => {
+    try {
+        const content = fs.readFile(path.join(notePath, noteName), 'utf-8')
+        return content
+    } catch (error) {
+        throw error
+    }
+})
