@@ -51,3 +51,8 @@ async function readNotesDir() {
 }
 
 app.whenReady().then(createWindow)
+
+ipcMain.handle('notesAPI:loadNotes', async () => {
+    const notes = await readNotesDir()
+    return notes
+})
