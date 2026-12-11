@@ -25,16 +25,19 @@ async function loadNotes() {
     const notes = await window.notesAPI.loadNotes()
     notesArea.replaceChildren()
     for (const note of notes) {
-        let liNote = document.createElement('li')
-        liNote.textContent = note.name
-        liNote.addEventListener('click', async () => {
+        let divNote = document.createElement('div')
+        let divNoteName = document.createElement('div')
+        divNote.classList.add("divNote")
+        divNoteName.textContent = note.name
+        divNoteName.addEventListener('click', async () => {
             let content = await window.notesAPI.openFile(note.name)
             document.title = `Editing ${note.name}`
             noteTextArea.value = content
             beingEddited = note.name
             changeScreen()
         })
-        notesArea.appendChild(liNote)
+        divNote.appendChild(divNoteName)
+        notesArea.appendChild(divNote)
     }
 }
 loadNotes()
