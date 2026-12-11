@@ -36,7 +36,10 @@ async function loadNotes() {
             beingEddited = note.name
             changeScreen()
         })
+        let deletebtn = document.createElement("button")
+        deletebtn.textContent = "Delete"
         divNote.appendChild(divNoteName)
+        divNote.appendChild(deletebtn)
         notesArea.appendChild(divNote)
     }
 }
