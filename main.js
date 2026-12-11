@@ -52,7 +52,30 @@ async function readNotesDir() {
 
 app.whenReady().then(createWindow)
 
+function validateFileName(fileName) {    
+    const windowsProhibitedChars = ["<", ">", ":", "\"", "/", "\\", "|", "?", "*"]
+    fileName = fileName.trim()
+    if (fileName.length > 255) {
+        console.log(fileName.length);
+        fileName = fileName.slice(0, 250)
+        console.log(fileName.length);
+    }
+    for (let i = 0; i < windowsProhibitedChars.length; i++) {
+        if (fileName.includes(windowsProhibitedChars[i])) {
+            fileName = fileName.replaceAll(windowsProhibitedChars[i], "_")
+        }
+    }
+    return fileName
+}
+
 ipcMain.handle('notesAPI:loadNotes', async () => {
     const notes = await readNotesDir()
     return notes
+})
+ipcMain.handle('notesAPI:createFile', async(event, fileName) => {
+    try {
+        await fs.writeFile(`${path.join(notePath, validateFileName(fileName))}.txt`, "")
+    } catch (error) {
+        throw error
+    }
 })
