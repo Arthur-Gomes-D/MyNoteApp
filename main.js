@@ -1,4 +1,4 @@
-const {app, BrowserWindow, ipcMain} = require('electron')
+const { app, BrowserWindow, ipcMain } = require('electron')
 const path = require('path')
 const fs = require('fs/promises')
 const notePath = path.join(app.getPath('documents'), ".myNotes")
@@ -9,7 +9,7 @@ function createWindow() {
         height: 700,
         webPreferences: {
             nodeIntegration: false,
-            contextIsolation:true,
+            contextIsolation: true,
             preload: path.join(__dirname, 'preload.js')
         }
     });
@@ -43,7 +43,7 @@ initNotesFolder()
 
 async function readNotesDir() {
     try {
-        const files = await fs.readdir(notePath, {withFileTypes:true})
+        const files = await fs.readdir(notePath, { withFileTypes: true })
         return files.filter((file) => file.isFile() && (path.extname(file.name) == '.txt'))
     } catch (error) {
         throw error
@@ -52,17 +52,32 @@ async function readNotesDir() {
 
 app.whenReady().then(createWindow)
 
-function validateFileName(fileName) {    
-    const windowsProhibitedChars = ["<", ">", ":", "\"", "/", "\\", "|", "?", "*"]
-    fileName = fileName.trim()
-    if (fileName.length > 255) {
-        console.log(fileName.length);
-        fileName = fileName.slice(0, 250)
-        console.log(fileName.length);
-    }
-    for (let i = 0; i < windowsProhibitedChars.length; i++) {
-        if (fileName.includes(windowsProhibitedChars[i])) {
-            fileName = fileName.replaceAll(windowsProhibitedChars[i], "_")
+function validateFileName(fileName) {
+    if (process.platform == "win32") {
+        const windowsProhibitedChars = ["<", ">", ":", "\"", "/", "\\", "|", "?", "*"]
+        fileName = fileName.trim()
+        if (fileName.length > 255) {
+            console.log(fileName.length);
+            fileName = fileName.slice(0, 250)
+            console.log(fileName.length);
+        }
+        for (let i = 0; i < windowsProhibitedChars.length; i++) {
+            if (fileName.includes(windowsProhibitedChars[i])) {
+                fileName = fileName.replaceAll(windowsProhibitedChars[i], "_")
+            }
+        }
+    } else {
+        const LinuxProhibitedChar = "/"
+        fileName = fileName.trim()
+        if (fileName.length > 255) {
+            console.log(fileName.length);
+            fileName = fileName.slice(0, 250)
+            console.log(fileName.length);
+        }
+        for (let i = 0; i < LinuxProhibitedChar.length; i++) {
+            if (fileName.includes(LinuxProhibitedChar[i])) {
+                fileName = fileName.replaceAll(LinuxProhibitedChar[i], "_")
+            }
         }
     }
     return fileName
@@ -72,14 +87,14 @@ ipcMain.handle('notesAPI:loadNotes', async () => {
     const notes = await readNotesDir()
     return notes
 })
-ipcMain.handle('notesAPI:createFile', async(event, fileName) => {
+ipcMain.handle('notesAPI:createFile', async (event, fileName) => {
     try {
         await fs.writeFile(`${path.join(notePath, validateFileName(fileName))}.txt`, "")
     } catch (error) {
         throw error
     }
 })
-ipcMain.handle('notesAPI:openFile', async(event, noteName) => {
+ipcMain.handle('notesAPI:openFile', async (event, noteName) => {
     try {
         const content = await fs.readFile(path.join(notePath, noteName), 'utf-8')
         return content
@@ -87,14 +102,14 @@ ipcMain.handle('notesAPI:openFile', async(event, noteName) => {
         throw error
     }
 })
-ipcMain.on('notesAPI:saveNote', async(event, noteName, textContent) => {
+ipcMain.on('notesAPI:saveNote', async (event, noteName, textContent) => {
     try {
         await fs.writeFile(path.join(notePath, noteName), textContent)
     } catch (error) {
         throw (error)
     }
 })
-ipcMain.on('notesAPI:noteName', async(event, noteName) => {
+ipcMain.on('notesAPI:noteName', async (event, noteName) => {
     try {
         await fs.rm(path.join(notePath, noteName))
     } catch (error) {
