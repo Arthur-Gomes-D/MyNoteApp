@@ -13,7 +13,14 @@
     <div id="notesScreen" style="display: block;">
         <div id="notesScreenTop">
             <h1>My notes:</h1>
-            <button id="newNotebtn">Create new note</button>
+            <div>
+                <form id="newFileNameForm" style="display: none;">
+                    <input id="filenameInput" type="text" name="filename" pattern=".*\S.*" required>
+                    <button id="saveNameNewbtn" type="submit">Save</button>
+                    <button id="cancelCreateFilebtn" type="button">cancel</button>
+                </form>
+                <button id="newNotebtn" type="button">Create new note</button>
+            </div>
         </div>
         <ul id="notesArea">
         </ul>
