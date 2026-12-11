@@ -39,8 +39,8 @@ async function loadNotes() {
         let deletebtn = document.createElement("button")
         deletebtn.textContent = "Delete"
         deletebtn.addEventListener('click', async () => {
-            window.notesAPI.deleteNote(note.name)
-            loadNotes()
+            await window.notesAPI.deleteNote(note.name)
+            divNote.remove()
         })
         divNote.appendChild(divNoteName)
         divNote.appendChild(deletebtn)
