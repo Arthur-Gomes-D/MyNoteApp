@@ -94,3 +94,10 @@ ipcMain.on('notesAPI:saveNote', async(event, noteName, textContent) => {
         throw (error)
     }
 })
+ipcMain.on('notesAPI:noteName', async(event, noteName) => {
+    try {
+        await fs.rm(path.join(notePath, noteName))
+    } catch (error) {
+        throw error
+    }
+})
