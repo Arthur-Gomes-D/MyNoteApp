@@ -1,4 +1,8 @@
 const notesArea = document.getElementById("notesArea")
+const newNotebtn = document.getElementById("newNotebtn")
+const newFileNameForm = document.getElementById("newFileNameForm")
+const cancelCreateFilebtn = document.getElementById("cancelCreateFilebtn")
+const filenameInput = document.getElementById("filenameInput")
 async function loadNotes() {
     const notes = await window.notesAPI.loadNotes()
     notesArea.replaceChildren()
@@ -9,3 +13,13 @@ async function loadNotes() {
     }
 }
 loadNotes()
+
+newNotebtn.addEventListener('click', () => {
+    newFileNameForm.style.display = "inline"
+    newNotebtn.style.display = "none"
+})
+cancelCreateFilebtn.addEventListener('click', () => {
+    newFileNameForm.style.display = "none"
+    newNotebtn.style.display = "inline"
+    filenameInput.value = ""
+})
