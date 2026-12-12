@@ -1,10 +1,11 @@
-const { app, BrowserWindow, ipcMain } = require('electron')
+const { app, BrowserWindow, ipcMain, dialog } = require('electron')
 const path = require('path')
 const fs = require('fs/promises')
 const notePath = path.join(app.getPath('documents'), ".myNotes")
 
+let mainWindow
 function createWindow() {
-    const mainWindow = new BrowserWindow({
+    mainWindow = new BrowserWindow({
         width: 1000,
         height: 700,
         webPreferences: {
@@ -89,7 +90,22 @@ ipcMain.handle('notesAPI:loadNotes', async () => {
 })
 ipcMain.handle('notesAPI:createFile', async (event, fileName) => {
     try {
-        await fs.writeFile(`${path.join(notePath, validateFileName(fileName))}.txt`, "")
+        const fileAreadyExists = await fileExists(path.join(notePath, `${validateFileName(fileName)}.txt`))
+        if (fileAreadyExists) {
+            const resp = await dialog.showMessageBox(mainWindow, {
+                title: `${fileName}.txt already exists`,
+                type: "warning",
+                message: "do you want to replace it?",
+                buttons: ['yes', 'no'],
+                defaultId: 1,
+                cancelId: 1
+            })
+            if (resp.response == 0) {
+                await fs.writeFile(`${path.join(notePath, validateFileName(fileName))}.txt`, "")
+            }
+        } else {
+            await fs.writeFile(`${path.join(notePath, validateFileName(fileName))}.txt`, "")
+        }
     } catch (error) {
         throw error
     }
