@@ -26,16 +26,15 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    &:hover {
+        background-color: rgb(63, 63, 63);
+    }
     & button {
         background-color: rgb(37, 37, 37);
         &:hover {
             background-color: rgb(95, 95, 95);
         }
     }
-    &:hover {
-        background-color: rgb(63, 63, 63);
-    }
-    
 }
 
 #notesScreenTop {
