@@ -26,10 +26,16 @@ async function loadNotes() {
     notesArea.replaceChildren()
     for (const note of notes) {
         let divNote = document.createElement('div')
-        let divNoteName = document.createElement('div')
         divNote.classList.add("divNote")
+        let noteText = document.createElement('div')
+        noteText.classList.add("noteText")
+        let divNoteName = document.createElement('p')
+        divNoteName.classList.add("divNoteName")
         divNoteName.textContent = note.name
-        divNoteName.addEventListener('click', async () => {
+        let deletebtn = document.createElement('button')
+        deletebtn.textContent = "Delete"
+
+        noteText.addEventListener('click', async () => {
             let content = await window.notesAPI.openFile(note.name)
             document.title = `Editing ${note.name}`
             noteTextArea.value = content
@@ -38,15 +44,15 @@ async function loadNotes() {
             changeScreen()
             noteTextArea.focus()
         })
-        let deletebtn = document.createElement("button")
-        deletebtn.textContent = "Delete"
-        deletebtn.addEventListener('click', async () => {
+        deletebtn.addEventListener('click', async() => {
             await window.notesAPI.deleteNote(note.name)
             divNote.remove()
         })
-        divNote.appendChild(divNoteName)
-        divNote.appendChild(deletebtn)
+
         notesArea.appendChild(divNote)
+        divNote.appendChild(noteText)
+        noteText.appendChild(divNoteName)
+        divNote.appendChild(deletebtn)
     }
 }
 loadNotes()
