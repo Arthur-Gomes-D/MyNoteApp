@@ -94,3 +94,10 @@ noteTextArea.addEventListener('input', () => {
         document.title = `Editing ${beingEddited}`
     }
 })
+noteTextArea.addEventListener('keydown', (event) => {
+    if (event.ctrlKey && event.key.toLowerCase() === 's') {
+        window.notesAPI.saveNote(beingEddited, noteTextArea.value)
+        loadedText = noteTextArea.value
+        document.title = `Editing ${beingEddited}`
+    }
+})
