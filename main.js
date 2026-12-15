@@ -58,9 +58,7 @@ function validateFileName(fileName) {
         const windowsProhibitedChars = ["<", ">", ":", "\"", "/", "\\", "|", "?", "*"]
         fileName = fileName.trim()
         if (fileName.length > 255) {
-            console.log(fileName.length);
             fileName = fileName.slice(0, 250)
-            console.log(fileName.length);
         }
         for (let i = 0; i < windowsProhibitedChars.length; i++) {
             if (fileName.includes(windowsProhibitedChars[i])) {
@@ -71,9 +69,7 @@ function validateFileName(fileName) {
         const LinuxProhibitedChar = "/"
         fileName = fileName.trim()
         if (fileName.length > 255) {
-            console.log(fileName.length);
             fileName = fileName.slice(0, 250)
-            console.log(fileName.length);
         }
         for (let i = 0; i < LinuxProhibitedChar.length; i++) {
             if (fileName.includes(LinuxProhibitedChar[i])) {
