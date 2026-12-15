@@ -132,3 +132,27 @@ ipcMain.on('notesAPI:noteName', async (event, noteName) => {
         throw error
     }
 })
+ipcMain.handle('notesAPI:returnMainScreen', async (event, noteName, textContent) => {
+    try {
+        const noteContents = await fs.readFile(path.join(notePath, noteName), 'utf-8')
+        if (noteContents != textContent) {
+            const resp = await dialog.showMessageBox(mainWindow, {
+                title: "note not saved",
+                type: "warning",
+                message: "do you want to save it?",
+                buttons: ["yes", "no"],
+                defaultId: 1,
+                cancelId: 1
+            })
+            if (resp.response == 0) {
+                return true
+            } else {
+                return false
+            }
+        } else {
+            return false
+        }
+    } catch (error) {
+        throw error
+    }
+})

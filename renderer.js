@@ -44,7 +44,7 @@ async function loadNotes() {
             changeScreen()
             noteTextArea.focus()
         })
-        deletebtn.addEventListener('click', async() => {
+        deletebtn.addEventListener('click', async () => {
             await window.notesAPI.deleteNote(note.name)
             divNote.remove()
         })
@@ -76,10 +76,18 @@ newFileNameForm.addEventListener('submit', async (event) => {
     filenameInput.value = ""
 })
 
-document.getElementById("returnbtn").addEventListener('click', () => {
-    changeScreen()
-    noteTextArea.value = ""
-    document.title = "My notes"
+document.getElementById("returnbtn").addEventListener('click', async () => {
+    let differ = await window.notesAPI.returnMainScreen(beingEddited, noteTextArea.value)
+    if (!differ) {
+        changeScreen()
+        noteTextArea.value = ""
+        document.title = "My notes"
+    } else {
+        window.notesAPI.saveNote(beingEddited, noteTextArea.value)
+        changeScreen()
+        noteTextArea.value = ""
+        document.title = "My notes"
+    }
 })
 document.getElementById("savebtn").addEventListener('click', () => {
     window.notesAPI.saveNote(beingEddited, noteTextArea.value)
