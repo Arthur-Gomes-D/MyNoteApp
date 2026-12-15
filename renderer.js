@@ -109,3 +109,10 @@ noteTextArea.addEventListener('keydown', (event) => {
         document.title = `Editing ${beingEddited}`
     }
 })
+window.addEventListener('keydown', (event) => {
+    if (event.ctrlKey && event.key.toLowerCase() === 't') {
+        newFileNameForm.style.display = "inline"
+        newNotebtn.style.display = "none"
+        filenameInput.focus()
+    }
+})
