@@ -29,9 +29,15 @@ h1 {
     background-color: rgb(37, 37, 37);
     padding: 0.5vw;
     cursor: pointer;
+    min-width: 0;
     &:hover {
         background-color: rgb(63, 63, 63);
     }
+}
+.divNoteName {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
 }
 
 #notesScreenTop {
